@@ -169,12 +169,12 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
         <div><div className="kicker accent700">{me.admin_level === 'super' ? 'Super admin' : 'College admin'}</div><h1>Students</h1></div>
         <form action="/admin/students" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {tab !== 'units' && <input type="hidden" name="tab" value={tab} />}
-          <select name="school" className="input" defaultValue={mine ? 'mine' : schoolId || ''} style={{ width: 200 }}>
+          <select name="school" aria-label="School" className="input" defaultValue={mine ? 'mine' : schoolId || ''} style={{ width: 200 }}>
             <option value="">All schools</option>
             {myIds.length > 0 && <option value="mine">My schools ({myIds.length})</option>}
             {schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
-          <select name="term" className="input" defaultValue={termId || ''} style={{ width: 160 }}>
+          <select name="term" aria-label="Term" className="input" defaultValue={termId || ''} style={{ width: 160 }}>
             <option value="">All terms</option>
             {terms.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
           </select>
@@ -247,10 +247,10 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
                     return [firstOfId ? <tr key={`g${sid}`}><td colSpan={5} className="kicker-sm" style={{ paddingTop: i === 0 ? 8 : 18, color: '#b3261e' }}>Shasta College ID {sid} · {allRows.filter((x) => x.student.student_number === sid).length} accounts</td></tr> : null,
                       <tr key={p.student.id} data-shared-id={sid} className={sel?.student.id === p.student.id ? 'sel' : undefined}>
                         <td style={bracket}><Link className="rowa" href={link}><strong>{p.student.first_name} {p.student.last_name}</strong></Link></td>
-                        <td><Link className="rowa" href={link}>{p.school.name.replace(' High School', ' HS')}</Link></td>
-                        <td><Link className="rowa" href={link}>{p.student.email}</Link></td>
-                        <td><Link className="rowa" href={link} style={p.next?.overdue ? { color: '#b3261e', fontWeight: 700 } : undefined}>{stepOnLabel(p)}</Link></td>
-                        <td><Link className="rowa" href={link}>{p.student.grad_year ?? '—'}</Link></td>
+                        <td><Link className="rowa" href={link} tabIndex={-1} aria-hidden>{p.school.name.replace(' High School', ' HS')}</Link></td>
+                        <td><Link className="rowa" href={link} tabIndex={-1} aria-hidden>{p.student.email}</Link></td>
+                        <td><Link className="rowa" href={link} tabIndex={-1} aria-hidden style={p.next?.overdue ? { color: '#b3261e', fontWeight: 700 } : undefined}>{stepOnLabel(p)}</Link></td>
+                        <td><Link className="rowa" href={link} tabIndex={-1} aria-hidden>{p.student.grad_year ?? '—'}</Link></td>
                       </tr>];
                   }
                   const header = primary.size > 0 && !nudged(p) && (i === 0 || isMine(rows[i - 1]) !== isMine(p) || nudged(rows[i - 1]))
@@ -266,10 +266,10 @@ export default async function AdminStudents({ searchParams }: { searchParams: Pr
                         {!!p.student.disabled && <span className="tag tag-neutral" style={{ marginLeft: 6 }}>{p.student.retired_at ? 'Retired' : 'Disabled'}</span>}
                         {p.student.student_number && shared.has(p.student.student_number) && <span className="tag" style={{ marginLeft: 6, background: '#fdecea', color: '#6b1a12' }}>Shared ID</span>}
                       </Link></td>
-                      <td><Link className="rowa" href={link}>{p.school.name.replace(' High School', ' HS')}</Link></td>
-                      <td><Link className="rowa" href={link}>{p.courses.map((c) => c.code).join(', ') || '—'}</Link></td>
-                      <td><Link className="rowa" href={link} style={p.next?.overdue ? { color: '#b3261e', fontWeight: 700 } : undefined}>{prereqCol(p) ?? stepOnLabel(p)}</Link></td>
-                      <td><Link className="rowa" href={link}>{daysSince(waitingSince(p)) || '—'}</Link></td>
+                      <td><Link className="rowa" href={link} tabIndex={-1} aria-hidden>{p.school.name.replace(' High School', ' HS')}</Link></td>
+                      <td><Link className="rowa" href={link} tabIndex={-1} aria-hidden>{p.courses.map((c) => c.code).join(', ') || '—'}</Link></td>
+                      <td><Link className="rowa" href={link} tabIndex={-1} aria-hidden style={p.next?.overdue ? { color: '#b3261e', fontWeight: 700 } : undefined}>{prereqCol(p) ?? stepOnLabel(p)}</Link></td>
+                      <td><Link className="rowa" href={link} tabIndex={-1} aria-hidden>{daysSince(waitingSince(p)) || '—'}</Link></td>
                     </tr>,
                   ];
                 })}
@@ -408,7 +408,7 @@ function Panel({ p, me, schools, terms, keep, sharedWith }: { p: StudentProgress
     <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
       <div className="pad-sm" style={{ padding: '24px 32px', borderBottom: '2px solid var(--color-divider)' }}>
         <div className="kicker accent700">{p.next ? `Step ${stepOnLabel(p).replace(' ', ' · ')}` : 'All steps done'}</div>
-        <div style={{ fontSize: 28, fontWeight: 800, marginTop: 6 }}>{p.student.first_name} {p.student.last_name}{isYoung(p.student) && <span className="tag" style={{ marginLeft: 6, background: '#e8f0fb', color: '#1d3f6e' }} title="8th grade or below">Young student</span>}{!!p.student.disabled && <span className="tag tag-neutral" style={{ marginLeft: 6 }}>{p.student.retired_at ? 'Retired' : 'Disabled'}</span>}</div>
+        <h2 data-panel-focus style={{ fontSize: 28, fontWeight: 800, margin: "6px 0 0", lineHeight: 1.2 }}>{p.student.first_name} {p.student.last_name}{isYoung(p.student) && <span className="tag" style={{ marginLeft: 6, background: '#e8f0fb', color: '#1d3f6e' }} title="8th grade or below">Young student</span>}{!!p.student.disabled && <span className="tag tag-neutral" style={{ marginLeft: 6 }}>{p.student.retired_at ? 'Retired' : 'Disabled'}</span>}</h2>
         <div style={{ fontSize: 14, marginTop: 2 }}>{p.termLabel} · {p.school.name} · {classLabel(p.student)} · ID {p.student.student_number ?? '—'}</div>
         <StudentContact s={p.student} approver />
       </div>
@@ -573,7 +573,7 @@ function Panel({ p, me, schools, terms, keep, sharedWith }: { p: StudentProgress
           <form key={s.id} style={{ display: 'grid', gridTemplateColumns: '28px 1fr auto', gap: 8, alignItems: 'center', fontSize: 14 }}>
             <Hidden p={p} keep={keep} />
             <input type="hidden" name="stepId" value={s.id} />
-            <span style={{ fontWeight: 800, color: s.status === 'complete' ? 'var(--color-accent)' : 'var(--ink-35)' }}>{pad(s.num)}</span>
+            <span style={{ fontWeight: 800, color: s.status === 'complete' ? 'var(--color-accent)' : 'var(--ink-60)' }}>{pad(s.num)}</span>
             <span>
               {s.short}
               <span className="ink60" style={{ fontSize: 12 }}> · {s.status === 'complete' ? `✓ ${fmt(s.completedAt)}` : stepStatusLabel(s)}</span>
@@ -621,7 +621,7 @@ function Panel({ p, me, schools, terms, keep, sharedWith }: { p: StudentProgress
         {offered.length > 0 && (
           <form style={{ display: 'flex', gap: 8 }}>
             <Hidden p={p} keep={keep} />
-            <select name="courseId" className="input" required defaultValue="">
+            <select name="courseId" aria-label="Class to add" className="input" required defaultValue="">
               <option value="" disabled>Request a listed class…</option>
               {offered.map((c) => <option key={c.id} value={c.id}>{c.kind === 'de' ? 'DE' : 'CE'} · {c.code} · {c.title} ({c.units})</option>)}
             </select>
@@ -659,7 +659,7 @@ function Panel({ p, me, schools, terms, keep, sharedWith }: { p: StudentProgress
         <Hidden p={p} keep={keep} />
         <div className="kicker">School</div>
         <div style={{ display: 'flex', gap: 8 }}>
-          <select name="schoolId" className="input" defaultValue={p.school.id}>
+          <select name="schoolId" aria-label="Move to school" className="input" defaultValue={p.school.id}>
             {schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
           <ConfirmButton formAction={reassignSchool} className="btn btn-secondary" message={`Move ${p.student.first_name} to the selected school? Their counselor and step rules change to that school's.`}>Move</ConfirmButton>

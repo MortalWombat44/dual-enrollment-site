@@ -50,7 +50,7 @@ const requestMore = async (s, fn) => {
   await Promise.all([rosa.waitForURL(/student=/), rosa.click('a.rowa:has-text("Nia More")')]);
   check(await rosa.locator('[data-class]').count() === 2, 'high school sees both classes to decide');
   await rosa.click('label.seg-opt:has-text("Type")'); await rosa.waitForTimeout(400);
-  await Promise.all([rosa.waitForURL(/done=approved/), rosa.click('button:has-text("Approve & sign digitally")')]);
+  await Promise.all([rosa.waitForURL(/done=approved/), rosa.click('button:has-text("Approve & sign digitally"):not([aria-disabled="true"])')]);
 
   // Now in Clear units: add a concurrent class. Approved classes stay approved; only the new one goes to the high school.
   await requestMore(s, async (m) => { await addCe(s, 'HIST C1010', 3); });

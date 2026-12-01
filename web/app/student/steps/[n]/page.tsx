@@ -107,7 +107,7 @@ function Hero({ num, filled, tag, title, body }: { num: number; filled: boolean;
       </div>
       <div className="pad-sm" style={{ padding: '44px 48px 40px' }}>
         {tag}
-        <h1 className="h-sm" style={{ fontSize: 52, lineHeight: 1.02, margin: '16px 0 0', letterSpacing: '-0.03em', whiteSpace: 'pre-line' }}>{title}</h1>
+        <span id="content" tabIndex={-1} /><h1 className="h-sm" style={{ fontSize: 52, lineHeight: 1.02, margin: '16px 0 0', letterSpacing: '-0.03em', whiteSpace: 'pre-line' }}>{title}</h1>
         <p style={{ fontSize: 17, margin: '16px 0 0', maxWidth: 560, textWrap: 'pretty' }}>{body}</p>
       </div>
     </div>
@@ -166,7 +166,7 @@ function CompleteView({ p, s, error, added, prereq }: { p: StudentProgress; s: S
       <Cells cells={cells} />
       {s.id === 2 && <MoreClasses p={p} error={error} added={added} prereq={prereq} />}
       <div className="pad-sm" style={{ padding: '32px 48px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <h4 style={{ margin: 0, fontSize: 15 }}>Included in your packet</h4>
+        <h2 style={{ margin: 0, fontSize: 15 }}>Included in your packet</h2>
         <PacketTable p={p} />
       </div>
     </>
@@ -196,7 +196,7 @@ function MoreClasses({ p, error, added, prereq }: { p: StudentProgress; error?: 
       {added && <div className="flash" role="status">{Number(added) === 0 ? 'Those classes were already on your request.' : `Requested ${added} more class${added === '1' ? '' : 'es'}. ${p.school.designation === 'CCAP' ? 'Shasta College reviews them next.' : 'Your high school reviews them next.'}`}</div>}
       {error && <div className="flash flash-err">{error}</div>}
       <ArchivedNotice studentId={p.student.id} />
-      <h3 style={{ margin: 0, fontSize: 20 }}>Request more classes</h3>
+      <h2 style={{ margin: 0, fontSize: 20 }}>Request more classes</h2>
       <div className="ink60" style={{ fontSize: 14 }}>You can add classes any time, even while others are being reviewed. Classes you already requested stay as they are.</div>
       <form action={addMoreClasses} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <CoursePicker

@@ -29,25 +29,25 @@ async function draw(p, sel) {
   const rosa = await login(b, 'ralvarez@suhsd.net');
   await Promise.all([rosa.waitForURL(/student=/), rosa.click('a.rowa:has-text("Maya Rivera")')]);
   check(await seen(rosa, 'button:has-text("Approve & sign digitally")'), 'button says Approve & sign digitally');
-  check(await rosa.locator('button:has-text("Approve & sign digitally")').isDisabled(), 'cannot approve before signing');
+  check(await rosa.locator('button:has-text("Approve & sign digitally")').getAttribute('aria-disabled') === 'true', 'cannot approve before signing');
   await rosa.click('label.seg-opt:has-text("Type")');
   await rosa.fill('input[aria-label="Type your name"]', 'Rosa Alvarez');
   await rosa.waitForFunction(() => !document.querySelector('button[formaction], button')?.disabled || true);
-  await rosa.waitForSelector('button:has-text("Approve & sign digitally"):not([disabled])');
+  await rosa.waitForSelector('button:has-text("Approve & sign digitally"):not([aria-disabled="true"])');
   await rosa.screenshot({ path: OUT + '/k1-sign-typed.png', fullPage: true });
-  await Promise.all([rosa.waitForURL(/done=approved/), rosa.click('button:has-text("Approve & sign digitally")')]);
+  await Promise.all([rosa.waitForURL(/done=approved/), rosa.click('button:has-text("Approve & sign digitally"):not([aria-disabled="true"])')]);
   check(true, 'approved Maya with typed cursive signature');
   await rosa.goto(B + '/counselor');
   await Promise.all([rosa.waitForURL(/student=/), rosa.click('a.rowa:has-text("Lucas Hart")')]);
   check(await seen(rosa, 'img[alt="Your saved signature"]'), 'saved signature offered next time');
-  await Promise.all([rosa.waitForURL(/done=approved/), rosa.click('button:has-text("Approve & sign digitally")')]);
+  await Promise.all([rosa.waitForURL(/done=approved/), rosa.click('button:has-text("Approve & sign digitally"):not([aria-disabled="true"])')]);
   check(true, 'approved Lucas with saved signature');
   await rosa.goto(B + '/counselor');
   await Promise.all([rosa.waitForURL(/student=/), rosa.click('a.rowa:has-text("Ava Thompson")')]);
   await rosa.click('label.seg-opt:has-text("Draw")');
   await draw(rosa, '.sigpad canvas');
   await rosa.locator('input[name="save_signature"]').uncheck();
-  await Promise.all([rosa.waitForURL(/done=approved/), rosa.click('button:has-text("Approve & sign digitally")')]);
+  await Promise.all([rosa.waitForURL(/done=approved/), rosa.click('button:has-text("Approve & sign digitally"):not([aria-disabled="true"])')]);
   check(true, 'approved Ava with drawn signature');
 
   // Jamie's parent signs digitally (uploading a signed form is turned off).
@@ -69,7 +69,7 @@ async function draw(p, sel) {
   check(await par.locator('text=Upload signed form').count() === 0 && await par.locator('input[type="file"]').count() === 0, 'consent page has no upload option');
   await draw(par, '.sigpad canvas');
   await par.locator('label:has-text("legal guardian")').click();
-  await Promise.all([par.waitForURL(/signed=/), par.click('button:has-text("Submit consent")')]);
+  await Promise.all([par.waitForURL(/signed=/), par.click('button:has-text("Submit consent"):not([aria-disabled="true"])')]);
   await jamie.goto(B + '/student/steps/2');
   await jamie.click('[data-kind="de"] label:has-text("ENGL C1000")');
   await Promise.all([jamie.waitForURL(/complete/), jamie.click('button:has-text("Submit courses")')]);

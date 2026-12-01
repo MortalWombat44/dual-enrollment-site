@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 type Course = {
   id: number; code: string; title: string; units: number; schedule: string; prerequisite: string | null;
@@ -43,7 +43,14 @@ export function CoursePicker({ courses, initial, initialCe, terms, ccap, schoolN
     + ce.filter((r) => r.term === termId).reduce((n, r) => n + (Number(r.units) > 0 ? Number(r.units) : 0), 0);
   const termsFor = (c: Course) => (c.offered_term_id ? terms.filter((t) => t.id === c.offered_term_id) : terms);
   // Picking a Concurrent class with a prerequisite: a pop-up says a transcript is needed.
-  const [notice, setNotice] = useState<{ code: string; prerequisite?: string | null } | null>(null);
+  const [notice, setNoticeState] = useState<{ code: string; prerequisite?: string | null } | null>(null);
+  // Keyboard users go back to the checkbox they were on when the pop-up closes.
+  const opener = useRef<HTMLElement | null>(null);
+  const setNotice = (n: { code: string; prerequisite?: string | null } | null) => {
+    if (n) opener.current = document.activeElement as HTMLElement | null;
+    else setTimeout(() => opener.current?.focus(), 0);
+    setNoticeState(n);
+  };
   const toggle = (id: number) => {
     const c = courses.find((x) => x.id === id);
     if (c && c.kind === 'ce' && c.prerequisite && !sel.has(id)) setNotice({ code: c.code, prerequisite: c.prerequisite });
@@ -60,7 +67,7 @@ export function CoursePicker({ courses, initial, initialCe, terms, ccap, schoolN
   const ceList = courses.filter((c) => c.kind === 'ce');
 
   if (terms.length === 0) {
-    return <div className="flash flash-err" style={{ padding: '12px 16px' }}>Registration isn't open for any term right now. Check back soon, or contact Shasta College Outreach.</div>;
+    return <div className="flash flash-err" data-persistent style={{ padding: '12px 16px' }}>Registration isn't open for any term right now. Check back soon, or contact Shasta College Outreach.</div>;
   }
 
   const row = (c: Course) => {
@@ -138,7 +145,7 @@ export function CoursePicker({ courses, initial, initialCe, terms, ccap, schoolN
         </div>
       ))}
       {notice && (
-        <div role="dialog" aria-modal="true" aria-labelledby="prereq-notice-title" data-prereq-notice
+        <div role="dialog" aria-modal="true" aria-labelledby="prereq-notice-title" data-prereq-notice onKeyDown={(e) => { if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); if (e.key === 'Escape') setNotice(null); } }}
           style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'rgba(32,30,29,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
           <div style={{ background: '#fff', border: '2px solid var(--color-text)', maxWidth: 520, width: '100%', padding: '28px 28px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div className="kicker" style={{ color: '#8a4b00' }}>Transcript needed</div>

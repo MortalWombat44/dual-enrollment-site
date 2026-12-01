@@ -18,14 +18,15 @@ export function TopBar({
   user?: User;
 }) {
   return (
-    <div className="topbar">
+    <>
+    <header className="topbar">
       <Link href="/" className="brand unlink">
         <div className="brand-mark" />
         <div className="brand-name">Shasta College</div>
         <div className="brand-sep only-desktop" />
         <div className="only-desktop" style={{ fontSize: 14 }}>Dual Enrollment</div>
       </Link>
-      <div className="topnav">
+      <nav className="topnav" aria-label="Main">
         {nav.map((n) => (
           <Link key={n.href} href={n.href} className={n.hideSm ? 'hide-sm' : undefined} aria-current={current === n.href ? 'page' : undefined}>
             {n.label}
@@ -39,8 +40,11 @@ export function TopBar({
             </button>
           </form>
         )}
-      </div>
-    </div>
+      </nav>
+    </header>
+    {/* Where "Skip to main content" lands. */}
+    <span id="content" tabIndex={-1} />
+    </>
   );
 }
 
@@ -58,7 +62,8 @@ export function Check({ size = 24, font = 13 }: { size?: number; font?: number }
   return <span className="check" style={{ width: size, height: size, fontSize: font }}>✓</span>;
 }
 
-export function Flash({ msg, error }: { msg?: string | null; error?: boolean }) {
+/** A confirmation or error message. Keyboard focus moves to it after a form is sent (components/A11y.tsx); `persistent` marks a standing notice that shouldn't take focus. */
+export function Flash({ msg, error, persistent }: { msg?: string | null; error?: boolean; persistent?: boolean }) {
   if (!msg) return null;
-  return <div className={'flash' + (error ? ' flash-err' : '')} role="status">{msg}</div>;
+  return <div className={'flash' + (error ? ' flash-err' : '')} role={error ? 'alert' : 'status'} data-persistent={persistent ? '' : undefined}>{msg}</div>;
 }

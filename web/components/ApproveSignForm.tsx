@@ -35,6 +35,8 @@ export function ApproveSignForm({ studentId, staffName, savedUrl, pending, appro
   }, [mode, typed]);
   const signature = mode === 'draw' ? drawn : mode === 'type' ? typedPng : '';
   const ready = !anyApproved || mode === 'saved' || !!signature;
+  // The button stays reachable by Tab (a disabled button can't be focused); pressing it early says what's missing.
+  const [tried, setTried] = useState(false);
 
   return (
     <form style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
@@ -50,8 +52,8 @@ export function ApproveSignForm({ studentId, staffName, savedUrl, pending, appro
             <span><strong>{c.code}</strong> · {c.title}<span className="ink60"> · {c.term_name ?? 'No term'}</span></span>
             <input type="hidden" name={key(c)} value={get(c)} />
             <div className="seg seg-ink" role="radiogroup" aria-label={`Decision for ${c.code}`}>
-              <label className="seg-opt"><input type="radio" checked={get(c) === 'approve'} onChange={() => setDec({ ...dec, [key(c)]: 'approve' })} />Approve</label>
-              <label className="seg-opt"><input type="radio" checked={get(c) === 'decline'} onChange={() => setDec({ ...dec, [key(c)]: 'decline' })} />Decline</label>
+              <label className="seg-opt"><input type="radio" name={`ui-dec-${key(c)}`} checked={get(c) === 'approve'} onChange={() => setDec({ ...dec, [key(c)]: 'approve' })} />Approve</label>
+              <label className="seg-opt"><input type="radio" name={`ui-dec-${key(c)}`} checked={get(c) === 'decline'} onChange={() => setDec({ ...dec, [key(c)]: 'decline' })} />Decline</label>
             </div>
           </div>
         ))}
@@ -63,9 +65,9 @@ export function ApproveSignForm({ studentId, staffName, savedUrl, pending, appro
       {anyApproved && <div className="pad-sm" style={{ padding: '8px 32px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div className="kicker-sm">Your signature</div>
         <div className="seg seg-ink" role="radiogroup" aria-label="How to sign" style={{ alignSelf: 'flex-start' }}>
-          {savedUrl && <label className="seg-opt"><input type="radio" checked={mode === 'saved'} onChange={() => setMode('saved')} />Saved</label>}
-          <label className="seg-opt"><input type="radio" checked={mode === 'draw'} onChange={() => setMode('draw')} />Draw</label>
-          <label className="seg-opt"><input type="radio" checked={mode === 'type'} onChange={() => setMode('type')} />Type</label>
+          {savedUrl && <label className="seg-opt"><input type="radio" name="ui-sign-mode" checked={mode === 'saved'} onChange={() => setMode('saved')} />Saved</label>}
+          <label className="seg-opt"><input type="radio" name="ui-sign-mode" checked={mode === 'draw'} onChange={() => setMode('draw')} />Draw</label>
+          <label className="seg-opt"><input type="radio" name="ui-sign-mode" checked={mode === 'type'} onChange={() => setMode('type')} />Type</label>
         </div>
         {mode === 'saved' && savedUrl && (
           <div style={{ border: '2px solid var(--color-text)', background: '#fff', padding: 8 }}>
@@ -87,7 +89,8 @@ export function ApproveSignForm({ studentId, staffName, savedUrl, pending, appro
         )}
       </div>}
       <div className="pad-sm" style={{ marginTop: 'auto', padding: '16px 32px 28px', display: 'flex', flexDirection: 'column', gap: 8, borderTop: '2px solid var(--color-text)' }}>
-        <button formAction={approve} disabled={!ready} className="btn btn-primary" style={{ justifyContent: 'space-between', padding: '14px 16px', fontSize: 15 }}>
+        {tried && !ready && <div className="flash flash-err" role="alert" style={{ padding: '10px 14px' }}>Sign first: {mode === 'draw' ? 'draw your signature, or choose Type and type your name' : 'type your name'}.</div>}
+        <button formAction={approve} aria-disabled={!ready} onClick={(e) => { if (!ready) { e.preventDefault(); setTried(true); } }} className="btn btn-primary" style={{ justifyContent: 'space-between', padding: '14px 16px', fontSize: 15, opacity: ready ? undefined : 0.55 }}>
           {anyApproved ? (anyDeclined ? 'Save decisions & sign digitally' : 'Approve & sign digitally') : 'Decline & send back'} <span>→</span>
         </button>
       </div>

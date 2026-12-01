@@ -7,7 +7,7 @@ export function HelpBox({ studentId, back, status }: { studentId: number; back: 
   const reqs = helpRequests(studentId).slice(0, 3);
   return (
     <div id="help" className="pad-sm" style={{ padding: '24px 40px 32px', borderTop: '2px solid var(--color-divider)', display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 820 }}>
-      <h3 style={{ margin: 0, fontSize: 18 }}>Stuck? Ask Shasta College for help</h3>
+      <h2 style={{ margin: 0, fontSize: 18 }}>Stuck? Ask Shasta College for help</h2>
       {status === 'sent' && <div className="flash" role="status">Sent. Shasta College staff will get back to you.</div>}
       {status === 'empty' && <div className="flash flash-err">Tell us where you&apos;re stuck.</div>}
       {reqs.map((r) => (

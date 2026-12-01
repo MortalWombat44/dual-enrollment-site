@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import { EscapeTo } from './A11y';
 
 type School = { id: number; name: string; designation: string };
 type Term = { id: number; name: string };
@@ -11,6 +12,7 @@ export function AddUserDialog({ action, schools, terms, gradYears, error }: { ac
   const [level, setLevel] = useState('college');
   return (
     <div className="modal-back" role="dialog" aria-modal="true" aria-labelledby="add-user-title">
+      <EscapeTo href="/admin/users" />
       <form action={action} className="modal">
         <div className="modal-head">
           <h2 id="add-user-title">Add user</h2>

@@ -43,7 +43,7 @@ async function approveByLink(b, student) {
   const ap = await (await b.newContext(desk)).newPage();
   await ap.goto(link); await ap.waitForLoadState('networkidle');
   await ap.click('label.seg-opt:has-text("Type")'); await ap.waitForTimeout(500);
-  await Promise.all([ap.waitForURL(/done=approved/), ap.click('button:has-text("Approve & sign digitally")')]);
+  await Promise.all([ap.waitForURL(/done=approved/), ap.click('button:has-text("Approve & sign digitally"):not([aria-disabled="true"])')]);
   return link;
 }
 
@@ -90,7 +90,7 @@ async function approveByLink(b, student) {
   await np.goto(newLink); await np.waitForLoadState('networkidle');
   check(await np.locator('[data-class="PSYC C1000"]').count() === 1, 'the new approver’s link works');
   await np.click('label.seg-opt:has-text("Type")'); await np.waitForTimeout(500);
-  await Promise.all([np.waitForURL(/done=approved/), np.click('button:has-text("Approve & sign digitally")')]);
+  await Promise.all([np.waitForURL(/done=approved/), np.click('button:has-text("Approve & sign digitally"):not([aria-disabled="true"])')]);
   check(req(otto.id).hs_signer_email === 'principal@trinity.example.org', 'approved by the confirmed approver');
   await jk.goto(`${B}/admin/students`);
   check((await jk.locator('a.seg-opt:has-text("Approver review")').count()) === 0, 'Approver review tab goes away when nothing is waiting');

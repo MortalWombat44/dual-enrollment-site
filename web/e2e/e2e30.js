@@ -29,7 +29,7 @@ const seen = (p, sel) => p.waitForSelector(sel, { timeout: 8000 }).then(() => tr
   await par.click('a:has-text("Review & sign")'); await par.waitForURL(/parent\/consent/);
   check(await seen(par, '.sigpad canvas') && await seen(par, 'label.seg-opt:has-text("Type")'), 'consent offers Draw (default) and Type');
   await par.locator('label:has-text("legal guardian")').click();
-  check(await par.locator('button:has-text("Submit consent")').isDisabled(), 'can’t submit until signed');
+  check(await par.locator('button:has-text("Submit consent")').getAttribute('aria-disabled') === 'true', 'can’t submit until signed');
   await par.click('label.seg-opt:has-text("Type")');
   check(await seen(par, '[data-typed-signature] >> text=Chris Lee'), 'typed signature shows the parent’s name in script');
   const font = await par.locator('[data-typed-signature]').evaluate((el) => getComputedStyle(el).fontFamily);
@@ -37,7 +37,7 @@ const seen = (p, sel) => p.waitForSelector(sel, { timeout: 8000 }).then(() => tr
   await par.fill('#signer', 'Christopher J. Lee');
   check(await seen(par, '[data-typed-signature] >> text=Christopher J. Lee'), 'signature follows the name as typed');
   await par.waitForFunction(() => document.querySelector('input[name="signature"]').value.startsWith('data:image/png'));
-  await Promise.all([par.waitForURL(/signed=/), par.click('button:has-text("Submit consent")')]);
+  await Promise.all([par.waitForURL(/signed=/), par.click('button:has-text("Submit consent"):not([aria-disabled="true"])')]);
 
   const jid = sql("SELECT id FROM users WHERE email = 'jamie.l@student.andersonhigh.org'")[0].id;
   const step = sql('SELECT status, data FROM step_progress WHERE student_id = ? AND step_id = 3', jid)[0];

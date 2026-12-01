@@ -20,7 +20,7 @@ export default async function InvitePage({ params, searchParams }: { params: Pro
       <div className="pad-sm" style={{ padding: '48px 48px', maxWidth: 600, display: 'flex', flexDirection: 'column', gap: 24 }}>
         <div>
           <div className="kicker accent700">{kids.length ? `${kids.join(' and ')} invited you` : "You're invited"}</div>
-          <h1 style={{ fontSize: 44, lineHeight: 1.05, margin: '10px 0 0', letterSpacing: '-0.02em' }}>Set your password, {u.first_name}.</h1>
+          <span id="content" tabIndex={-1} /><h1 style={{ fontSize: 44, lineHeight: 1.05, margin: '10px 0 0', letterSpacing: '-0.02em' }}>Set your password, {u.first_name}.</h1>
           <p style={{ fontSize: 16, margin: '12px 0 0' }}>
             {kids.length ? <>{kids.join(' and ')} needs your permission to take Shasta College classes. Make a password, then you can sign the consent form. </> : null}
             You'll sign in as <strong>{u.email}</strong>.

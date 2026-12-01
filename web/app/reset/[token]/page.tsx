@@ -16,7 +16,7 @@ export default async function Reset({ params, searchParams }: { params: Promise<
       <div className="pad-sm" style={{ padding: '48px 48px', maxWidth: 600, display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div>
           <div className="kicker accent700">New password</div>
-          <h1 className="h-sm" style={{ fontSize: 44, lineHeight: 1.05, margin: '10px 0 0', letterSpacing: '-0.02em' }}>Set a new password, {u.first_name}.</h1>
+          <span id="content" tabIndex={-1} /><h1 className="h-sm" style={{ fontSize: 44, lineHeight: 1.05, margin: '10px 0 0', letterSpacing: '-0.02em' }}>Set a new password, {u.first_name}.</h1>
           <p style={{ fontSize: 16, margin: '12px 0 0' }}>For <strong>{u.email}</strong>. You'll be signed out everywhere else.</p>
         </div>
         {sp.error && <div className="flash flash-err" style={{ padding: '12px 16px' }}>Passwords need at least 8 characters and must match.</div>}

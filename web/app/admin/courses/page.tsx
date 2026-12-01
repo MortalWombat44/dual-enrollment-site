@@ -69,7 +69,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
         <div className="kicker">Dual Enrollment · taught at each high school</div>
         <div style={{ fontSize: 14 }}>Each school's Dual Enrollment list (with period and teacher) is edited on that school's page.</div>
         <table className="table" style={{ width: '100%' }}>
-          <thead><tr><th>School</th><th>Dual Enrollment courses</th><th /></tr></thead>
+          <thead><tr><th>School</th><th>Dual Enrollment courses</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {schools.map((s) => (
               <tr key={s.id}><td><strong>{s.name}</strong></td><td>{s.n}</td><td><a href={`/admin/schools/${s.id}#courses`}>Edit courses</a></td></tr>

@@ -47,7 +47,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
         <div><div className="kicker accent700">Reports</div><h1>{who.id === me.id ? 'Your report' : `${who.first_name} ${who.last_name}`}</h1></div>
         {isSuper && (
           <form action="/admin/reports" style={{ display: 'flex', gap: 8 }}>
-            <select name="admin" className="input" defaultValue={who.id} style={{ width: 240 }}>
+            <select name="admin" aria-label="Admin" className="input" defaultValue={who.id} style={{ width: 240 }}>
               {admins.map((a) => <option key={a.id} value={a.id}>{a.first_name} {a.last_name}{a.id === me.id ? ' (you)' : ''}</option>)}
             </select>
             <button className="btn btn-secondary">View</button>

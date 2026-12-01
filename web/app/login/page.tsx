@@ -36,7 +36,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <div className="pad-sm" style={{ padding: '64px 48px', display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 560 }}>
           <div>
             <div className="kicker accent700">Sign in</div>
-            <h1 style={{ fontSize: 44, lineHeight: 1.05, margin: '10px 0 0', letterSpacing: '-0.02em' }}>Welcome back.</h1>
+            <span id="content" tabIndex={-1} /><h1 style={{ fontSize: 44, lineHeight: 1.05, margin: '10px 0 0', letterSpacing: '-0.02em' }}>Welcome back.</h1>
           </div>
           {sp.reset && <div className="flash" style={{ padding: '12px 16px' }}>Your password was changed. Sign in with your new password.</div>}
           {sp.error && (

@@ -84,7 +84,7 @@ const notices = (email) => sql('SELECT n.kind, n.message FROM notifications n JO
   await ap.goto(link); await ap.waitForLoadState('networkidle');
   check(await ap.locator('text=Otto Test').count() > 0 && await ap.locator('[data-class="PSYC C1000"]').count() === 1, 'approver opens the link without an account');
   await ap.click('label.seg-opt:has-text("Type")'); await ap.waitForTimeout(500);
-  await Promise.all([ap.waitForURL(/done=approved/), ap.click('button:has-text("Approve & sign digitally")')]);
+  await Promise.all([ap.waitForURL(/done=approved/), ap.click('button:has-text("Approve & sign digitally"):not([aria-disabled="true"])')]);
   check(sql("SELECT hs_status, hs_signer_email FROM course_requests r JOIN users u ON u.id = r.student_id WHERE u.email = 'otto.o@student.example.org'")[0].hs_signer_email === 'pat.lee@trinity.example.org', 'approved by the outside approver (email recorded)');
   check(sql("SELECT kind, district FROM schools WHERE name = 'Trinity High School'")[0].kind === 'other', 'unlisted school added as Other');
 

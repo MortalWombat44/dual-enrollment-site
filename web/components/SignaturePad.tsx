@@ -97,7 +97,7 @@ export function SignaturePad({ onChange }: { onChange: (dataUrl: string) => void
       <div className="sigpad">
         <canvas
           ref={canvasRef}
-          aria-label="Signature pad. Draw your signature with your finger, a stylus or a mouse."
+          aria-label="Signature pad. Draw your signature with your finger, a stylus or a mouse. To sign with the keyboard or a screen reader, choose Type instead."
           role="img"
           onPointerDown={down}
           onPointerMove={move}

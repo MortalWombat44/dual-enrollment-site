@@ -25,7 +25,7 @@ export default async function OutsideApproval({ params, searchParams }: { params
     </div>
   );
   if (!who || !p) {
-    return shell(<><h1 style={{ margin: 0 }}>This link isn&apos;t working</h1><p style={{ fontSize: 16, margin: 0 }}>It may have expired, or the student sent a newer one. Ask the student to send you a new link.</p></>);
+    return shell(<><span id="content" tabIndex={-1} /><h1 style={{ margin: 0 }}>This link isn&apos;t working</h1><p style={{ fontSize: 16, margin: 0 }}>It may have expired, or the student sent a newer one. Ask the student to send you a new link.</p></>);
   }
   const pending = p.courses.filter((c) => c.hs_status === 'pending');
   const s4 = p.steps.find((s) => s.id === 4);

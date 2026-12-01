@@ -208,7 +208,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
         </div>
         {retirable.length === 0 ? <div className="ink60" style={{ fontSize: 14 }}>No graduated classes with active accounts.</div> : (
           <table className="table" style={{ width: '100%', maxWidth: 520 }}>
-            <thead><tr><th>Class of</th><th>Active student accounts</th><th /></tr></thead>
+            <thead><tr><th>Class of</th><th>Active student accounts</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {retirable.map((c) => (
                 <tr key={c.grad_year}>

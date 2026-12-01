@@ -37,7 +37,7 @@ export default async function ConsentRecord({ params }: { params: Promise<{ stud
       </div>
       <div>
         <div className="kicker accent700">Dual Enrollment</div>
-        <h1 style={{ fontSize: 36, margin: '8px 0 0' }}>Parent / guardian consent</h1>
+        <span id="content" tabIndex={-1} /><h1 style={{ fontSize: 36, margin: '8px 0 0' }}>Parent / guardian consent</h1>
       </div>
       <div>
         {line('Student', p ? `${p.student.first_name} ${p.student.last_name}` : undefined)}

@@ -56,9 +56,10 @@ export default async function CounselorQueue({ searchParams }: { searchParams: P
   return (
     <div className="frame">
       <TopBar user={me} nav={[{ href: '/counselor', label: 'Review queue' }]} current="/counselor" right={<span className="tag tag-neutral">Counselor · {school?.name.replace('High School', 'HS') ?? '—'}</span>} />
+      <h1 className="sr-only">High school approval: review queue</h1>
       <Flash msg={flash} />
       <Flash msg={sp.error === 'note' ? 'Add a note so the student knows why a class was declined.' : sp.error === 'decide' ? 'Approve or decline every class.' : sp.error === 'signature' ? 'Sign (saved, drawn or typed) before approving.' : sp.error === 'grade' ? 'Pick a grade and a graduation year.' : sp.error === 'id' ? 'A Shasta College ID uses only letters, numbers and dashes.' : sp.error === 'help' ? 'Say where the student is stuck.' : sp.error?.startsWith('tr_') ? TRANSCRIPT_ERRORS[sp.error.slice(3)] ?? null : null} error />
-      {counselorOff && <Flash msg={`High school approval is turned off for ${school?.name}. New students skip this step.`} />}
+      {counselorOff && <Flash persistent msg={`High school approval is turned off for ${school?.name}. New students skip this step.`} />}
       <div className="stack-sm" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', borderBottom: '2px solid var(--color-text)' }}>
         <Stat label="Waiting on you" value={String(groups.ready.length)} hero />
         <Stat label="Missing parent consent" value={String(missingConsent)} />
@@ -86,10 +87,10 @@ export default async function CounselorQueue({ searchParams }: { searchParams: P
                 return (
                   <tr key={p.student.id} className={sel?.student.id === p.student.id ? 'sel' : undefined}>
                     <td><Link className="rowa" href={link}><strong>{p.student.first_name} {p.student.last_name}</strong>{isYoung(p.student) && <span className="tag" style={{ marginLeft: 6, background: '#e8f0fb', color: '#1d3f6e' }} title="8th grade or below">Young student</span>}</Link></td>
-                    <td><Link className="rowa" href={link}>{p.student.grad_year ?? p.student.grade ?? '—'}</Link></td>
-                    <td><Link className="rowa" href={link}>{p.courses.map((c) => c.code).join(', ') || '—'}</Link></td>
-                    <td><Link className="rowa" href={link}>{p.complete} / {p.total}</Link></td>
-                    <td><Link className="rowa" href={link}>{tab === 'ready' ? daysSince(submittedAt(p)) : tab === 'approved' ? fmt(s4(p)?.completedAt) : p.next?.short ?? '—'}</Link></td>
+                    <td><Link className="rowa" href={link} tabIndex={-1} aria-hidden>{p.student.grad_year ?? p.student.grade ?? '—'}</Link></td>
+                    <td><Link className="rowa" href={link} tabIndex={-1} aria-hidden>{p.courses.map((c) => c.code).join(', ') || '—'}</Link></td>
+                    <td><Link className="rowa" href={link} tabIndex={-1} aria-hidden>{p.complete} / {p.total}</Link></td>
+                    <td><Link className="rowa" href={link} tabIndex={-1} aria-hidden>{tab === 'ready' ? daysSince(submittedAt(p)) : tab === 'approved' ? fmt(s4(p)?.completedAt) : p.next?.short ?? '—'}</Link></td>
                   </tr>
                 );
               })}
@@ -121,7 +122,7 @@ function ReviewPanel({ p, me }: { p: StudentProgress | null; me: User }) {
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       <div className="pad-sm" style={{ padding: '28px 32px', borderBottom: '2px solid var(--color-divider)' }}>
         <div className="kicker accent700">{canAct ? 'Reviewing' : s4?.status === 'complete' ? 'Approved' : 'In progress'}</div>
-        <div style={{ fontSize: 28, fontWeight: 800, marginTop: 6 }}>{p.student.first_name} {p.student.last_name}</div>
+        <h2 data-panel-focus style={{ fontSize: 28, fontWeight: 800, margin: "6px 0 0", lineHeight: 1.2 }}>{p.student.first_name} {p.student.last_name}</h2>
         <div style={{ fontSize: 14, marginTop: 2 }}>{classLabel(p.student)} · ID {p.student.student_number ?? '—'}</div>
         <StudentContact s={p.student} approver />
       </div>

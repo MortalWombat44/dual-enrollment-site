@@ -127,6 +127,21 @@ Step ids in the database don't follow this order (Clear units is id 7, Prerequis
 - Declining a class at high school approval requires a note. It reopens the student's course selection and shows them the note. After a course plan is done, students can use **Add or change classes** on Course selection.
 - Register for classes stays locked until the term's registration date (Spring 2027: Dec 2, 8:00 AM PT).
 
+## Accessibility
+
+The portal is built to WCAG 2.2 level AA, so it works with a screen reader and with the keyboard alone. `e2e/e2e31.js` checks the main tasks using only Tab, the arrow keys, Space, Enter and Escape.
+
+- **Page structure:** every page has a main area, a labelled menu (`<nav>`), one `<h1>`, and **Skip to main content** as the first Tab stop (it lands on `#content`, which `TopBar` and `AdminShell` place after the menu; pages without them put it before their `<h1>`).
+- **Focus after a page change** (`components/A11y.tsx`): after a form is sent, keyboard focus moves to the confirmation or error message (`.flash`), so screen readers read it. A standing notice that shouldn't take focus is marked `data-persistent` (`<Flash persistent …>`). Picking a student moves focus to their panel heading (`data-panel-focus`).
+- **Lists:** each student row in the staff lists is one Tab stop (only the name link is tabbable; the other cells repeat the link for the mouse).
+- **Sign buttons stay reachable:** "Submit consent" and "Approve & sign digitally" are never `disabled` (a disabled button can't be reached by Tab). They use `aria-disabled` and, if pressed too early, say what's missing. Typing a name is always offered instead of drawing a signature.
+- **Radio choices** (Approve/Decline, Draw/Type) share a `name`, so the arrow keys move between them. Every Tab stop shows an outline, including hidden-input checkboxes and the selected option.
+- **Contrast:** grey text tokens (`--ink-50` to `--ink-65`) are kept at 4.5:1 or better. Don't lighten them.
+- **Zoom / narrow screens:** the admin menu becomes a strip across the top instead of hiding.
+- **Pop-ups:** Escape closes Add user and Add school; the transcript notice keeps focus inside it and returns it to the checkbox.
+- **No timeouts while working:** nothing on a page expires while someone fills it in, and sign-ins last 14 days. Only one-time links expire (password reset 60 minutes, outside approver 90 days).
+- New UI: label every input and `<select>` (`<label>` or `aria-label`), use real `<button>`/`<a>` elements, and don't use `disabled` on a primary submit button.
+
 ## Connecting email
 
 The portal sends email through [Resend](https://resend.com). Nothing is emailed until these three settings exist where the site is hosted (on Render: the service → Environment):

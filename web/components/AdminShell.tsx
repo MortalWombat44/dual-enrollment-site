@@ -17,9 +17,9 @@ export function AdminShell({ me, current, children }: { me: User; current: 'stud
   );
   return (
     <div className="admin">
-      <div className="admin-side only-desktop">
+      <header className="admin-side">
         <div className="admin-brand"><div /><div style={{ fontWeight: 800, fontSize: 15 }}>Shasta DE Admin</div></div>
-        <nav className="admin-nav">
+        <nav className="admin-nav" aria-label="Admin">
           {link('students', '/admin/students', 'Students')}
           {link('transcripts', '/admin/transcripts', inbox ? `Transcripts · ${inbox} to match` : 'Transcripts')}
           {link('roster', '/admin/roster', 'Roster')}
@@ -37,14 +37,16 @@ export function AdminShell({ me, current, children }: { me: User; current: 'stud
           <span style={{ color: 'var(--color-neutral-300)' }}>{isSuper ? 'Super admin' : 'College admin'}{me.is_college_counselor ? ' · College counselor' : ''}{me.is_young_approver ? ' · Young Student Approver' : ''}</span>
           <form action={logout}><button>Sign out</button></form>
         </div>
-      </div>
+      </header>
       <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
         {nudge && (
-          <div className="flash" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', background: '#fff4e0', color: '#8a4b00', borderBottomColor: '#d08a00' }}>
+          <div className="flash" data-persistent style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', background: '#fff4e0', color: '#8a4b00', borderBottomColor: '#d08a00' }}>
             <span><strong>It's June:</strong> {nudge.count} student account{nudge.count === 1 ? '' : 's'} from the class of {nudge.classYear} or earlier {nudge.count === 1 ? 'is' : 'are'} still active. <a href="/admin/users#retire">Review and retire</a></span>
             <form action={dismissRetireReminder}><button className="btn btn-ghost" style={{ fontSize: 13, color: '#8a4b00' }}>Dismiss for this year</button></form>
           </div>
         )}
+        {/* Where "Skip to main content" lands. */}
+        <span id="content" tabIndex={-1} />
         {children}
       </div>
     </div>

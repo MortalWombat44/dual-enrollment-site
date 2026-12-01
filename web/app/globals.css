@@ -99,9 +99,9 @@ img { display: block; max-width: 100%; }
 figure { margin: 0; }
 figcaption {
   font-size: 11px; margin-top: var(--space-1);
-  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  color: color-mix(in srgb, var(--color-text) 72%, transparent);
 }
-.text-muted { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
+.text-muted { color: color-mix(in srgb, var(--color-text) 72%, transparent); }
 :focus { outline: none; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 ::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
@@ -176,7 +176,9 @@ textarea.input { min-height: 90px; resize: vertical; }
 .seg-opt + .seg-opt { border-left: 1px solid var(--color-divider); }
 .seg-opt:has(input:checked) { background: var(--color-accent); color: var(--color-bg); }
 .seg-opt:not(:has(input:checked)):hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
-.seg-opt:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+/* Dark ring outside the option, so it shows on the selected (filled) option too. */
+.seg-opt:has(input:focus-visible) { outline: 3px solid var(--color-text); outline-offset: 2px; position: relative; z-index: 1; }
+.seg:has(input:focus-visible) { overflow: visible; }
 
 /* — cards — */
 .card {
@@ -225,7 +227,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .table th {
   text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  color: color-mix(in srgb, var(--color-text) 72%, transparent);
   padding: var(--space-2); border-bottom: 2px solid var(--color-divider);
 }
 .table td {
@@ -265,11 +267,13 @@ textarea.input { min-height: 90px; resize: vertical; }
   --color-accent-700: #0a4a2e;
   --color-accent-800: #083923;
   --color-accent-900: #06281a;
-  --ink-65: color-mix(in srgb, var(--color-text) 65%, transparent);
-  --ink-60: color-mix(in srgb, var(--color-text) 60%, transparent);
-  --ink-55: color-mix(in srgb, var(--color-text) 55%, transparent);
-  --ink-50: color-mix(in srgb, var(--color-text) 50%, transparent);
-  --ink-35: color-mix(in srgb, var(--color-text) 35%, transparent);
+  /* Grey text. Kept dark enough to pass WCAG AA contrast (4.5:1) on the page and panel backgrounds. */
+  --ink-65: color-mix(in srgb, var(--color-text) 74%, transparent);
+  --ink-60: color-mix(in srgb, var(--color-text) 72%, transparent);
+  --ink-55: color-mix(in srgb, var(--color-text) 72%, transparent);
+  --ink-50: color-mix(in srgb, var(--color-text) 72%, transparent);
+  /* Faded step numbers (large text, 3:1 is enough). */
+  --ink-35: color-mix(in srgb, var(--color-text) 58%, transparent);
 }
 a { color: var(--color-accent-700); }
 a:hover { color: var(--color-accent-900); }
@@ -358,6 +362,17 @@ a.seg-opt[aria-current='true'] { background: var(--color-text); color: var(--col
 .sigpad-x { position: absolute; left: 24px; bottom: 50px; font-size: 20px; font-weight: 800; color: var(--ink-35); pointer-events: none; }
 .sigpad-hint { position: absolute; left: 24px; bottom: 14px; font-size: 12px; color: var(--ink-55); pointer-events: none; }
 
+/* ── accessibility ──────────────────────────────────────── */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--color-text); color: var(--color-bg); padding: 10px 16px; font-weight: 700; text-decoration: none; }
+.skip-link:focus { top: 8px; color: var(--color-bg); }
+/* Custom checkboxes (a hidden real checkbox inside a label): show the focus ring on the label. */
+label:has(> input[type='checkbox']:focus-visible) { outline: 3px solid var(--color-text); outline-offset: 2px; }
+/* Focus moved here by the page (messages, panel headings, skip target): no ring needed unless it's from the keyboard. */
+[tabindex='-1']:focus:not(:focus-visible) { outline: none; }
+#content { display: block; height: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
 /* ── responsive helpers ─────────────────────────────────── */
 .only-mobile { display: none; }
 @media (max-width: 720px) {
@@ -375,6 +390,13 @@ a.seg-opt[aria-current='true'] { background: var(--color-text); color: var(--col
   .noborder-sm { border-right: 0 !important; }
   .h-sm { font-size: 34px !important; }
   .full-sm { width: 100% !important; min-width: 0 !important; }
+  /* Admin menu: a strip across the top instead of a side column (phones, and zoomed-in laptops). */
+  .admin { grid-template-columns: 1fr; }
+  .admin-brand { padding: 12px 16px; }
+  .admin-nav { flex-direction: row; flex-wrap: wrap; padding: 4px 8px; }
+  .admin-nav a { padding: 8px 10px; }
+  .admin-nav [aria-current='page'] { padding-left: 10px; border-left: 0; border-bottom: 3px solid var(--color-accent-400); }
+  .admin-me { padding: 10px 16px; }
 }
 @media print { .no-print { display: none !important; } body { background: #fff; } }
 

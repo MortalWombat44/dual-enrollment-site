@@ -144,7 +144,7 @@ export default async function ParentHome({ searchParams }: { searchParams: Promi
         <div className="pad-sm" style={{ padding: '24px 40px 0', maxWidth: 820 }}><RevokeNote student={kid.first_name} /></div>
       )}
       <div className="pad-sm" style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', padding: '28px 40px 16px' }}>
-        <h3 style={{ margin: 0, fontSize: 20 }}>All steps</h3>
+        <h2 style={{ margin: 0, fontSize: 20 }}>All steps</h2>
         <span className="ink60" style={{ fontSize: 13 }}>Steps unlock in order</span>
       </div>
       <div className="pad-sm" style={{ margin: '0 40px 40px' }}>

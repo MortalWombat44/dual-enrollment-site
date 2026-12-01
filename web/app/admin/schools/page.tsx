@@ -1,3 +1,4 @@
+import { EscapeTo } from '@/components/A11y';
 import Link from 'next/link';
 import { requireAdmin } from '@/lib/auth';
 import { db, STEP_ORDER } from '@/lib/db';
@@ -29,7 +30,7 @@ export default async function SchoolsPage({ searchParams }: { searchParams: Prom
       </div>
       <div className="pad-sm" style={{ padding: '20px 40px 40px', overflowX: 'auto' }}>
         <table className="table" style={{ width: '100%' }}>
-          <thead><tr><th>School</th><th>District</th><th>Designation</th><th>Required steps</th><th>Students</th><th></th></tr></thead>
+          <thead><tr><th>School</th><th>District</th><th>Designation</th><th>Required steps</th><th>Students</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.id}>
@@ -46,6 +47,7 @@ export default async function SchoolsPage({ searchParams }: { searchParams: Prom
       </div>
       {sp.add && (
         <div className="modal-back" role="dialog" aria-modal="true" aria-labelledby="add-school-title">
+          <EscapeTo href="/admin/schools" />
           <form action={addSchool} className="modal">
             <div className="modal-head"><h2 id="add-school-title">Add school</h2><p>Steps start from the CCAP or Non-CCAP defaults. You can change them next.</p></div>
             <div className="modal-body">

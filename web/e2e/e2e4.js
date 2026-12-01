@@ -32,7 +32,7 @@ const tab = async (p, label) => { await p.click(`a.seg-opt:has-text("${label}")`
   const rosa = await login(b, 'ralvarez@suhsd.net');
   check(await seen(rosa, 'text=Ready to review · 3'), 'counselor has 3 waiting (before Clear units)');
   await rosa.click('a:has-text("Lucas Hart")');
-  await Promise.all([rosa.waitForURL(/done=approved/), (async () => { await rosa.click('label.seg-opt:has-text("Type")'); await rosa.waitForSelector('button:has-text("Approve & sign digitally"):not([disabled])'); await rosa.click('button:has-text("Approve & sign digitally")'); })()]);
+  await Promise.all([rosa.waitForURL(/done=approved/), (async () => { await rosa.click('label.seg-opt:has-text("Type")'); await rosa.waitForSelector('button:has-text("Approve & sign digitally"):not([aria-disabled="true"])'); await rosa.click('button:has-text("Approve & sign digitally"):not([aria-disabled="true"])'); })()]);
   check(await seen(rosa, 'text=Shasta College clears their units next'), 'counselor told units are next');
 
   const jordan = await login(b, 'jkim@shastacollege.edu');

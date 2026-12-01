@@ -49,7 +49,7 @@ export default async function Audit({ searchParams }: { searchParams: Promise<SP
             {found.length > 0 && <a className="btn btn-primary" href={`/admin/audit.pdf?${qs}`} style={{ justifyContent: 'space-between', minWidth: 240 }}>Download PDF ({found.length}) <span>↓</span></a>}
           </div>
           <table className="table" style={{ width: '100%' }}>
-            <thead><tr><th>ID</th><th>Student</th><th>School</th><th>Consent</th><th>Requests</th><th>HS signature</th><th /></tr></thead>
+            <thead><tr><th>ID</th><th>Student</th><th>School</th><th>Consent</th><th>Requests</th><th>HS signature</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {matches.map((m) => m.students.length === 0 ? (
                 <tr key={m.id}><td><code>{m.id}</code></td><td colSpan={6}><span className="tag" style={{ background: '#fdecea', color: '#6b1a12' }}>No student with this ID</span></td></tr>

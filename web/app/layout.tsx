@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next';
+import { Suspense } from 'react';
+import { RouteFocus, SkipLink } from '@/components/A11y';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -10,7 +12,11 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <SkipLink />
+        <main id="main">{children}</main>
+        <Suspense fallback={null}><RouteFocus /></Suspense>
+      </body>
     </html>
   );
 }

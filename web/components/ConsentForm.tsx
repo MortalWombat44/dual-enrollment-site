@@ -30,6 +30,9 @@ export function ConsentForm({
   }, [mode, name]);
   const sig = mode === 'draw' ? drawn : typedPng;
   const ready = agree && !!sig && !!name.trim();
+  // The button stays reachable by Tab (a disabled button can't be focused); pressing it early says what's missing.
+  const missing = [!name.trim() && 'type your full name', !sig && (mode === 'draw' ? 'draw your signature (or choose Type)' : 'type your name'), !agree && 'tick the permission box'].filter(Boolean) as string[];
+  const [tried, setTried] = useState(false);
 
   return (
     <form action={action} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -47,8 +50,8 @@ export function ConsentForm({
         <div className="field">
           <label>Signature</label>
           <div className="seg seg-ink" role="radiogroup" aria-label="How to sign" style={{ alignSelf: 'flex-start', marginBottom: 8 }}>
-            <label className="seg-opt"><input type="radio" checked={mode === 'draw'} onChange={() => setMode('draw')} />Draw</label>
-            <label className="seg-opt"><input type="radio" checked={mode === 'type'} onChange={() => setMode('type')} />Type</label>
+            <label className="seg-opt"><input type="radio" name="ui-sign-mode" checked={mode === 'draw'} onChange={() => setMode('draw')} />Draw</label>
+            <label className="seg-opt"><input type="radio" name="ui-sign-mode" checked={mode === 'type'} onChange={() => setMode('type')} />Type</label>
           </div>
           {mode === 'draw' && <SignaturePad onChange={setDrawn} />}
           {mode === 'type' && (
@@ -66,18 +69,20 @@ export function ConsentForm({
         I'm {studentFirst}'s parent or legal guardian and I give permission for {studentFirst} to enroll in Shasta College courses through dual enrollment and concurrent enrollment, now and in future terms. I understand this is a one-time consent that I can revoke at any time.
       </label>
 
+      {tried && !ready && <div className="flash flash-err" role="alert" style={{ padding: '12px 16px' }}>Before you submit: {missing.join(', ')}.</div>}
       <div style={{ display: 'flex', gap: 12, borderTop: '2px solid var(--color-text)', paddingTop: 20, flexWrap: 'wrap' }}>
-        <Submit disabled={!ready} />
+        <Submit notReady={!ready} onBlocked={() => setTried(true)} />
         <Link href="/parent" className="btn btn-secondary">Not now</Link>
       </div>
     </form>
   );
 }
 
-function Submit({ disabled }: { disabled: boolean }) {
+function Submit({ notReady, onBlocked }: { notReady: boolean; onBlocked: () => void }) {
   const { pending } = useFormStatus();
   return (
-    <button className="btn btn-primary bigbtn full-sm" style={{ minWidth: 300 }} disabled={disabled || pending}>
+    <button className="btn btn-primary bigbtn full-sm" style={{ minWidth: 300, opacity: notReady ? 0.55 : undefined }} aria-disabled={notReady || pending}
+      onClick={(e) => { if (notReady || pending) { e.preventDefault(); if (notReady) onBlocked(); } }}>
       {pending ? 'Submitting…' : 'Submit consent'} <span>→</span>
     </button>
   );

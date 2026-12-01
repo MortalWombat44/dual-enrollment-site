@@ -78,6 +78,8 @@ body.append('''
 <tr><td><strong>School changes · ID changes · Shared IDs</strong></td><td>Requests to change a student&rsquo;s high school or Shasta College ID, and IDs that appear on more than one account.</td></tr>
 <tr><td><strong>All students</strong></td><td>Everyone, for lookups and corrections, 200 per page. Retired and disabled students appear only here (labelled), not in the work queues.</td></tr>
 </tbody></table>
+<h3>Using the keyboard</h3>
+<p>Everything works without a mouse and with a screen reader. Press <strong>Tab</strong> to move, <strong>Enter</strong> to open or send, the <strong>arrow keys</strong> to switch Approve/Decline or Draw/Type, and <strong>Escape</strong> to close Add user or Add school. The first Tab on any page offers <em>Skip to main content</em>. Each student in a list is one Tab stop; opening one moves you straight to their record, and after you save, you land on the message saying what happened.</p>
 </section>''')
 
 # ---------------------------------------------------------------- 3

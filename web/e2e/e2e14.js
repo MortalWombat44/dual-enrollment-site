@@ -45,7 +45,7 @@ async function login(b, email, pw = 'shasta2027') {
   for (const pt of pts.slice(1)) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [pt] });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await par.locator('label:has-text("legal guardian")').click();
-  await Promise.all([par.waitForURL(/signed=/), par.click('button:has-text("Submit consent")')]);
+  await Promise.all([par.waitForURL(/signed=/), par.click('button:has-text("Submit consent"):not([aria-disabled="true"])')]);
   await s.goto(B + '/student/steps/2');
   await s.click('[data-kind="de"] label:has-text("ENGL C1000")');
   await Promise.all([s.waitForURL(/complete/), s.click('button:has-text("Submit courses")')]);
@@ -60,7 +60,7 @@ async function login(b, email, pw = 'shasta2027') {
   await rosa.mouse.move(sb.x + 30, sb.y + 120); await rosa.mouse.down();
   for (let i = 0; i <= 30; i++) await rosa.mouse.move(sb.x + 30 + i * 10, sb.y + 100 + Math.cos(i / 3) * 35);
   await rosa.mouse.up();
-  await Promise.all([rosa.waitForURL(/done=approved/), rosa.click('button:has-text("Approve & sign digitally")')]);
+  await Promise.all([rosa.waitForURL(/done=approved/), rosa.click('button:has-text("Approve & sign digitally"):not([aria-disabled="true"])')]);
   check(true, 'high school staff drew and signed');
 
   // Audit PDF for Nora.

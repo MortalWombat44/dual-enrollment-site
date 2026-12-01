@@ -37,7 +37,7 @@ export default async function SignUp({ searchParams }: { searchParams: Promise<S
       <div className="pad-sm" style={{ padding: '40px 48px', maxWidth: 680, display: 'flex', flexDirection: 'column', gap: 24 }}>
         <div>
           <div className="kicker accent700">Students</div>
-          <h1 className="h-sm" style={{ fontSize: 44, lineHeight: 1.05, margin: '10px 0 0', letterSpacing: '-0.02em' }}>Create your account</h1>
+          <span id="content" tabIndex={-1} /><h1 className="h-sm" style={{ fontSize: 44, lineHeight: 1.05, margin: '10px 0 0', letterSpacing: '-0.02em' }}>Create your account</h1>
           <p style={{ fontSize: 16, margin: '12px 0 0' }}>Parents and guardians don't sign up here. You'll invite them later, when it's time for their consent.</p>
         </div>
         {sp.error && ERRORS[sp.error] && <div className="flash flash-err" style={{ padding: '12px 16px' }}>{ERRORS[sp.error]}</div>}

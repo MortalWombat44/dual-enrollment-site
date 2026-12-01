@@ -54,7 +54,7 @@ async function signup(b, first, email, school, grade, sid) {
   await rosa.fill('#note', 'Take STAT next year after Algebra 2.');
   await rosa.click('label.seg-opt:has-text("Type")');
   await rosa.waitForTimeout(500);
-  await Promise.all([rosa.waitForURL(/done=changes/), rosa.click('button:has-text("Save decisions & sign digitally")')]);
+  await Promise.all([rosa.waitForURL(/done=changes/), rosa.click('button:has-text("Save decisions & sign digitally"):not([aria-disabled="true"])')]);
   check(true, 'staff approved 2, declined 1 with a note');
 
   await e.goto(B + '/student/steps/2');
@@ -69,7 +69,7 @@ async function signup(b, first, email, school, grade, sid) {
   check(await rosa.locator('[data-class]').count() === 1, 'only the new class needs approval again');
   await rosa.click('label.seg-opt:has-text("Type")');
   await rosa.waitForTimeout(500);
-  await Promise.all([rosa.waitForURL(/done=approved/), rosa.click('button:has-text("Approve & sign digitally")')]);
+  await Promise.all([rosa.waitForURL(/done=approved/), rosa.click('button:has-text("Approve & sign digitally"):not([aria-disabled="true"])')]);
   await e.goto(B + '/student');
   await e.goto(B + '/student/steps/4/complete');
   check(!(await e.content()).includes('Awaiting HS approval'), 'high school approval complete');

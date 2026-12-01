@@ -76,7 +76,7 @@ async function login(b, email, opts, pw = 'shasta2027') {
   for (const pt of pts.slice(1)) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [pt] });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await par.locator('label:has-text("legal guardian")').click();
-  await Promise.all([par.waitForURL(/signed=/), par.click('button:has-text("Submit consent")')]);
+  await Promise.all([par.waitForURL(/signed=/), par.click('button:has-text("Submit consent"):not([aria-disabled="true"])')]);
   check(await seen(par, 'text=Your consent for Jamie is in'), 'consent submitted');
   check(await seen(par, 'a:has-text("View the consent you signed")'), 'can view own signed consent');
   await par.click('a:has-text("View the consent you signed")');
